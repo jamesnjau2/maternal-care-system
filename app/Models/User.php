@@ -22,6 +22,10 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'is_active',
+        'google2fa_secret',
+        'two_factor_enabled',
     ];
 
     /**
@@ -33,7 +37,20 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+     public function isAdmin(): bool
+    {
+    return $this->role === 'admin';
+    }
 
+    public function isClinician(): bool
+    {
+    return $this->role === 'clinician';
+    }
+
+    public function isFacilityManager(): bool
+{
+    return $this->role === 'facility_manager';
+    }
     /**
      * Get the attributes that should be cast.
      *

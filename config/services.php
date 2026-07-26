@@ -34,5 +34,9 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    'africastalking' => [
+    'username' => env('AFRICASTALKING_USERNAME'),
+    'api_key' => env('AFRICASTALKING_API_KEY'),
+],
 
 ];
